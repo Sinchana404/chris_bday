@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>🎄 A little surprise</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:ital,wght@0,500;1,500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#33406b;--mut:#8a94c0;--pink:#d6c8ff;--butter:#c3f3ea;--sky:#bcdcff;--mint:#c8f4e6;--lav:#e6d9ff;--glass:rgba(255,255,255,.68);color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;background:#f5f8ff;overflow-x:hidden}
+.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.75;z-index:-1;animation:drift 18s ease-in-out infinite alternate}
+.b1{width:46vmax;height:46vmax;background:var(--pink);top:-14vmax;left:-12vmax}
+.b2{width:42vmax;height:42vmax;background:var(--sky);bottom:-16vmax;right:-10vmax;animation-delay:-6s}
+.b3{width:32vmax;height:32vmax;background:var(--butter);top:38%;left:42%;animation-delay:-12s}
+.b4{width:26vmax;height:26vmax;background:var(--lav);top:8%;right:6%;animation-delay:-9s}
+@keyframes drift{to{transform:translate(6vmax,4vmax) scale(1.15)}}
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:40px 18px 70px;text-align:center}
+.strings{width:100%;height:46px;display:block;margin:6px 0 4px}
+.strings path{fill:none;stroke:#b4c2ee;stroke-width:1.3;transform-box:fill-box;transform-origin:center;animation:vib 2.6s ease-in-out infinite alternate}
+.strings path:nth-child(2){animation-delay:-.5s}.strings path:nth-child(3){animation-delay:-1s}.strings path:nth-child(4){animation-delay:-1.5s}.strings path:nth-child(5){animation-delay:-.3s}.strings path:nth-child(6){animation-delay:-.9s}
+@keyframes vib{to{transform:scaleY(-.7)}}
+h1{font:italic 500 clamp(30px,8vw,52px)/1.15 Fraunces,Georgia,serif;margin:.4em 0 .2em}
+h1 b{font-weight:500;background:linear-gradient(90deg,#7aa2ff,#b58cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);margin:0 auto 18px;max-width:30em}
+.big{font-size:60px;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(4deg)}}
+.words{min-height:3.2em;font:italic 500 clamp(18px,4.5vw,24px)/1.4 Fraunces,Georgia,serif;transition:opacity .8s;margin:18px auto;max-width:22em}
+.words.off{opacity:0}
+.cd{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:22px 0}
+.cd div{width:78px;height:78px;border-radius:50%;background:var(--glass);backdrop-filter:blur(8px);box-shadow:0 8px 30px -10px #b9c3f0;display:grid;place-content:center;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.cd b{font:500 28px Fraunces,Georgia,serif;color:var(--ink);letter-spacing:0;display:block;line-height:1.1}
+.card{background:var(--glass);backdrop-filter:blur(10px);border-radius:26px;padding:22px;margin:18px 0;box-shadow:0 20px 50px -25px #b9c3f0;text-align:left}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:14px}
+input[type=text],textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border-radius:14px;border:1.5px solid #dfe5fa;background:#fff;color:var(--ink);font:inherit}
+input:focus,textarea:focus{outline:0;border-color:#7aa2ff}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+.btn{cursor:pointer;border:0;border-radius:99px;padding:13px 22px;font:600 15px Inter,system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#7aa2ff,#b58cff);box-shadow:0 10px 24px -10px #7aa2ff;text-align:center;display:block;margin:0 0 14px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}.btn.alt{background:#fff;color:var(--ink);box-shadow:0 4px 14px -8px #aab6e6}.btn.xl{display:inline-block;font-size:19px;padding:16px 34px}.btn:disabled{opacity:.5}
+.bar{height:8px;border-radius:9px;background:#e6ebfb;overflow:hidden;margin:6px 0 10px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7aa2ff,#b58cff);transition:width .3s}
+#st{min-height:1.4em;color:var(--mut);font-size:14px;margin:6px 0 0}
+video{width:100%;border-radius:22px;background:#000;display:block;max-height:68vh}
+.stagebox{position:relative;margin:26px 0 34px}
+.stagebox video{box-shadow:0 30px 60px -28px #9fb0ea}
+.note{position:absolute;top:12%;width:44%;max-width:240px;padding:16px 16px 12px;border-radius:6px 6px 22px 6px;font:600 23px/1.2 Caveat,cursive;text-align:left;box-shadow:0 18px 30px -16px rgba(90,100,190,.45);transform:scale(0) rotate(0);opacity:0;pointer-events:none;z-index:3}
+.note.l{left:-9%}.note.r{right:-9%}
+.note.pop{animation:pop .9s cubic-bezier(.2,1.5,.4,1) forwards}
+.note small{display:block;margin-top:6px;font-size:19px;opacity:.7}
+@keyframes pop{to{transform:scale(1) rotate(var(--rot));opacity:1}}
+@media(max-width:640px){.note{top:auto;bottom:-26px;width:72%;max-width:none}.note.l{left:-2%}.note.r{right:-2%}}
+.fl{position:absolute;bottom:10%;font-size:22px;animation:fly 3s ease-out forwards;pointer-events:none;z-index:2}
+@keyframes fly{to{transform:translateY(-220px) scale(1.3);opacity:0}}
+.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:34px}
+.pills button{border:0;border-radius:99px;padding:7px 15px 7px 8px;background:var(--glass);color:var(--ink);font:inherit;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:8px;box-shadow:0 4px 14px -8px #aab6e6}
+.pills i{width:26px;height:26px;border-radius:50%;display:grid;place-content:center;font:normal 600 12px Inter;background:var(--c)}
+.pills .on{background:#fff;box-shadow:0 8px 22px -8px #7aa2ff}
+.fin{font:italic 500 clamp(22px,5vw,30px)/1.35 Fraunces,Georgia,serif;margin:30px 0}
+.thanks{text-align:center}
+.gt{width:96px;height:auto;display:block;margin:4px auto 0;transform-origin:50% 90%;animation:sway 5s ease-in-out infinite alternate;filter:drop-shadow(0 16px 18px rgba(110,110,210,.35))}
+@keyframes sway{from{transform:rotate(-14deg)}to{transform:rotate(10deg)}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#fx span{position:absolute;bottom:-70px;animation:rise linear infinite}
+@keyframes rise{50%{transform:translate(var(--x),-55vh) rotate(calc(var(--r)/2))}100%{transform:translate(0,-118vh) rotate(var(--r))}}
+@media(prefers-reduced-motion:reduce){#fx{display:none}.gt{animation:none}}
+.lights{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-around;pointer-events:none;z-index:5;padding-top:env(safe-area-inset-top,0px)}
+.lights::before{content:"";position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 2px);height:2px;background:#aebbe6;opacity:.6}
+.lights i{width:10px;height:15px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--c);margin-top:3px;box-shadow:0 0 12px 3px var(--c);animation:tw 1.8s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.3}to{opacity:1}}
+#sn{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+#sn span{position:absolute;top:-30px;color:#a9bff0;text-shadow:0 0 6px #fff;animation:fall linear infinite}
+@keyframes fall{50%{transform:translate(var(--x),55vh) rotate(180deg)}100%{transform:translate(0,112vh) rotate(360deg)}}
+#mb{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;width:48px;height:48px;border-radius:50%;border:0;background:var(--glass);backdrop-filter:blur(8px);font-size:21px;cursor:pointer;box-shadow:0 8px 22px -8px #7aa2ff}
+#mb.pulse{animation:pl 1.6s ease-in-out infinite}@keyframes pl{50%{transform:scale(1.15);box-shadow:0 0 0 10px #7aa2ff33}}
+@media(prefers-reduced-motion:reduce){#sn,.lights i{display:none}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="lights" id="lights"></div>
+<main>
+<svg class="strings" viewBox="0 0 600 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q150 0 300 4T600 4"/><path d="M0 12Q150 8 300 12T600 12"/><path d="M0 20Q150 16 300 20T600 20"/><path d="M0 28Q150 24 300 28T600 28"/><path d="M0 36Q150 32 300 36T600 36"/><path d="M0 44Q150 40 300 44T600 44"/></svg>
+<div id="app"></div>
+</main>
+<script>
+/* ================= EDIT THIS PART ================= */
+const CFG={
+  name:"Chris",                 // his name
+  date:"2026-12-21",           // his birthday, YYYY-MM-DD (unlocks at midnight)
+  cloud:"ty2axebi",            // Cloudinary cloud name
+  preset:"ty2axebi",           // Cloudinary UNSIGNED upload preset
+  tag:"bday-wishes",
+  maxMB:100,
+  words:["Happy birthday, {name} 🎂","Born at Christmas, what a gift you are 🎄","May every string you play ring out joy 🎸","Wishing you a blessed birthday and a merry Christmas ✨"],
+  fallback:"Uploads aren’t switched on yet. Please send your video to the organizer on Discord 💛"
+};
+/* ================================================== */
+const $=s=>document.querySelector(s),app=$('#app'),H=t=>CFG.name?t.replace('{name}',CFG.name):t;
+const b64=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const unb64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
+function makeId(n,m){n=n.slice(0,30);m=m.slice(0,100);let id;for(;;){id='wish_'+b64(JSON.stringify({n,m}));if(id.length<=230||!m)return id;m=m.slice(0,-8)}}
+const COL=['#d6c8ff','#bcdcff','#ffd6da','#d2f0d8','#e6d9ff','#fff1c9'];
+let wishes=[],cur=0,tick,words;
+const GT=`<svg class="gt" viewBox="0 -22 120 242" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9c8ff"/><stop offset="1" stop-color="#d2b2ff"/></linearGradient></defs><rect x="52" y="4" width="16" height="30" rx="5" fill="#8b97e8"/><circle cx="49" cy="12" r="3" fill="#6f7bd6"/><circle cx="49" cy="24" r="3" fill="#6f7bd6"/><circle cx="71" cy="12" r="3" fill="#6f7bd6"/><circle cx="71" cy="24" r="3" fill="#6f7bd6"/><rect x="56" y="30" width="8" height="100" fill="#8b97e8"/><circle cx="60" cy="132" r="27" fill="url(#gg)"/><circle cx="60" cy="174" r="38" fill="url(#gg)"/><circle cx="60" cy="150" r="11" fill="#5b52a8"/><path d="M51 4Q55-16 78-9Q67-7 69 4Z" fill="#ee5a67"/><rect x="49" y="1" width="22" height="7" rx="3.5" fill="#fff"/><circle cx="78" cy="-9" r="4.5" fill="#fff"/><rect x="42" y="190" width="36" height="6" rx="3" fill="#7a6cc9"/><path d="M58 30V192M60 30V192M62 30V192" stroke="#fff" stroke-opacity=".85" stroke-width=".8"/></svg>`;
+(function(){const fx=document.createElement('div');fx.id='fx';document.body.prepend(fx);const it=['🎸','🎶','❄️','🎄','⭐','🔔','🎁','☃️','✨','🎵'];
+for(let i=0;i<28;i++){const s=document.createElement('span');s.textContent=it[i%it.length];
+s.style.cssText=`left:${Math.random()*100}%;font-size:${16+Math.random()*28}px;animation-duration:${14+Math.random()*16}s;animation-delay:-${Math.random()*28}s;--x:${(Math.random()-.5)*140}px;--r:${(Math.random()-.5)*70}deg;opacity:${.3+Math.random()*.4};filter:blur(${i%4?0:1.5}px)`;fx.append(s)}})();
+(function(){const L=$('#lights'),lc=['#ff6b7a','#7fd6a0','#ffd56b','#7aa2ff','#c79bff'];
+for(let i=0;i<18;i++){const b=document.createElement('i');b.style.cssText=`--c:${lc[i%5]};animation-delay:-${(i*.37).toFixed(2)}s;margin-top:${i%2?7:3}px`;L.append(b)}
+const sn=document.createElement('div');sn.id='sn';document.body.prepend(sn);
+for(let i=0;i<34;i++){const s=document.createElement('span');s.textContent='❄';s.style.cssText=`left:${Math.random()*100}%;font-size:${8+Math.random()*16}px;animation-duration:${9+Math.random()*10}s;animation-delay:-${Math.random()*18}s;--x:${(Math.random()-.5)*90}px;opacity:${.35+Math.random()*.45}`;sn.append(s)}})();
+/* soft background music: put your song in the repo as snowman.mp3 */
+const bgm=new Audio('snowman.mp3');bgm.loop=true;
+const mb=document.createElement('button');mb.id='mb';mb.className='pulse';mb.textContent='🎵';mb.title='Music on/off';document.body.append(mb);
+let ctx,gain,want=true,ducked=false,armed=true;const lvl=()=>ducked?.04:.16;
+const vol=()=>{if(gain)gain.gain.value=lvl();else bgm.volume=lvl()};
+function startMusic(){if(!want)return;
+  try{if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();gain=ctx.createGain();ctx.createMediaElementSource(bgm).connect(gain);gain.connect(ctx.destination)}ctx.resume()}catch(e){}
+  vol();bgm.play().then(()=>{mb.classList.remove('pulse');mb.textContent='🎵'}).catch(()=>{})}
+bgm.addEventListener('error',()=>{mb.hidden=true});
+['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,e=>{if(!armed||e.target===mb)return;armed=false;startMusic()}));
+mb.onclick=()=>{armed=false;if(bgm.paused){want=true;startMusic()}else{want=false;bgm.pause();mb.textContent='🔇'}mb.classList.remove('pulse')};
+document.addEventListener('play',e=>{if(e.target.tagName==='VIDEO'){ducked=true;vol()}},true);
+['pause','ended'].forEach(t=>document.addEventListener(t,e=>{if(e.target.tagName==='VIDEO'){ducked=false;vol()}},true));
+
+async function loadWishes(){
+  let out=[];
+  try{const r=await fetch('wishes.json',{cache:'no-store'});if(r.ok)out=(await r.json()).map(w=>({name:w.name,msg:w.msg||'',src:w.video}))}catch(e){}
+  if(CFG.cloud){try{const r=await fetch(`https://res.cloudinary.com/${CFG.cloud}/video/list/${CFG.tag}.json`,{cache:'no-store'});
+    if(r.ok){(await r.json()).resources.sort((a,b)=>a.created_at<b.created_at?-1:1).forEach(x=>{let d={n:'A friend',m:''};
+      try{d=JSON.parse(unb64(x.public_id.replace(/^.*wish_/,'')))}catch(e){}
+      out.push({name:d.n,msg:d.m,src:`https://res.cloudinary.com/${CFG.cloud}/video/upload/f_mp4,q_auto/v${x.version}/${x.public_id}.mp4`})})}}catch(e){}}
+  return out;
+}
+function upload(file,n,m,prog){return new Promise((ok,no)=>{
+  const fd=new FormData();fd.append('file',file);fd.append('upload_preset',CFG.preset);fd.append('tags',CFG.tag);fd.append('public_id',makeId(n,m));
+  const x=new XMLHttpRequest();x.open('POST',`https://api.cloudinary.com/v1_1/${CFG.cloud}/video/upload`);
+  x.upload.onprogress=e=>e.lengthComputable&&prog(e.loaded/e.total);
+  x.onload=()=>x.status<300?ok():no(new Error(((JSON.parse(x.responseText||'{}')).error||{}).message||'Upload failed'));
+  x.onerror=()=>no(new Error('Network problem'));x.send(fd)})}
+
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const c=document.createElement('canvas');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50';document.body.append(c);
+  const x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cols=['#7aa2ff','#ff7b8a','#8fd9a8','#ffd56b','#d6c8ff','#ffffff'];
+  const p=Array.from({length:130},()=>({x:Math.random()*c.width,y:-Math.random()*c.height*.6,r:5+Math.random()*6,vx:(Math.random()-.5)*2.4,vy:1.6+Math.random()*3,c:cols[Math.random()*6|0],a:Math.random()*6}));
+  let n=0;(function f(){x.clearRect(0,0,c.width,c.height);p.forEach(q=>{q.x+=q.vx+Math.sin(q.a+=.05);q.y+=q.vy;x.fillStyle=q.c;x.beginPath();x.ellipse(q.x,q.y,q.r,q.r*.6,q.a,0,7);x.fill()});++n<240?requestAnimationFrame(f):c.remove()})();
+}
+function cycleWords(){
+  const el=$('#wd');if(!el)return;let i=0;el.textContent=H(CFG.words[0]);
+  words=setInterval(()=>{el.classList.add('off');setTimeout(()=>{i=(i+1)%CFG.words.length;el.textContent=H(CFG.words[i]);el.classList.remove('off')},800)},4800);
+}
+
+/* -------- friends: upload page -------- */
+function wishPage(){
+  let file=null;
+  app.innerHTML=`${GT}<h1>Shh… let’s make <b></b>’s day unforgettable</h1>
+  <p class="sub">Record a little video, about 30 seconds. A kind word, a memory, a silly joke, or a riff. He’ll see it on his birthday, and not a second before.</p>
+  <div class="card" id="fm">
+   <label>Your name<input type="text" id="who" maxlength="30" placeholder="Your Discord name"></label>
+   <label>A small note that pops up beside your video<textarea id="msg" maxlength="100" rows="2" placeholder="Keep it short and sweet…"></textarea></label>
+   <div class="row"><label class="btn alt">📹 Record now<input type="file" accept="video/*" capture="user" hidden id="f1"></label><label class="btn alt">🎞️ Choose a video<input type="file" accept="video/*" hidden id="f2"></label></div>
+   <video id="pvw" controls playsinline hidden style="margin-bottom:14px"></video>
+   <div class="bar" id="bar" hidden><i></i></div>
+   <button class="btn" id="go" style="width:100%">Send my wish 🎸</button><p id="st"></p></div>`;
+  $('h1 b').textContent=CFG.name;
+  const st=t=>$('#st').textContent=t;
+  const pick=e=>{const f=e.target.files[0];if(!f)return;
+    if(f.size>CFG.maxMB*1048576){st(`That video is over ${CFG.maxMB} MB. Please trim it a little 🙏`);return}
+    file=f;const v=$('#pvw');v.src=URL.createObjectURL(f);v.hidden=false;st('Lovely! Add your name and send it.')};
+  $('#f1').onchange=$('#f2').onchange=pick;
+  $('#go').onclick=async()=>{
+    const n=$('#who').value.trim();if(!n||!file){st('Please add your name and a video first.');return}
+    if(!CFG.cloud||!CFG.preset){st(CFG.fallback);return}
+    $('#go').disabled=true;$('#bar').hidden=false;st('Sending your love… keep this tab open ⏳');
+    try{await upload(file,n,$('#msg').value.trim(),p=>$('#bar i').style.width=(p*100)+'%');
+      $('#fm').innerHTML='<div class="thanks"><div class="big">🎉</div><h1>Thank you!</h1><p class="sub">Your wish is safe. Keep it secret until the big day 🤐</p><button class="btn" id="again">Send another</button></div>';
+      $('#again').onclick=wishPage;confetti();
+    }catch(e){$('#go').disabled=false;$('#bar').hidden=true;st('Upload failed: '+e.message)}
+  };
+}
+
+/* -------- him: countdown + reveal -------- */
+async function birthPage(){
+  const prev=location.hash==='#preview',at=new Date(CFG.date+'T00:00:00').getTime();
+  if(!prev&&Date.now()<at){
+    app.innerHTML=`${GT}<h1>Something lovely is waiting for <b></b></h1><div class="words" id="wd"></div><div class="cd" id="cd"></div>`;
+    $('h1 b').textContent=CFG.name;cycleWords();
+    const t=()=>{const s=Math.floor((at-Date.now())/1000);if(s<=0){clearInterval(tick);birthPage();return}
+      $('#cd').innerHTML=[[Math.floor(s/86400),'days'],[Math.floor(s%86400/3600),'hours'],[Math.floor(s%3600/60),'mins'],[s%60,'secs']].map(([n,l])=>`<div><b>${n}</b>${l}</div>`).join('')};
+    t();tick=setInterval(t,1000);return;
+  }
+  app.innerHTML=`${GT}<h1>Happy birthday, <b></b>!</h1><div class="words" id="wd"></div><button class="btn xl" id="op">Open your surprise 🎁</button>`;
+  $('h1 b').textContent=CFG.name;cycleWords();
+  wishes=await loadWishes();
+  $('#op').onclick=()=>{confetti();theater()};
+}
+function theater(){
+  clearInterval(words);
+  app.innerHTML=`<h1>With so much love, <b></b></h1>
+  <div class="stagebox"><video id="pl" controls playsinline></video><div class="note" id="nt"></div></div>
+  <div class="pills" id="pl2"></div><p class="fin" id="fin" hidden>That’s everyone who loves you.<br>Happy birthday. May today be your best day ever. 🎸💛</p>`;
+  $('h1 b').textContent=CFG.name;
+  if(!wishes.length){$('.stagebox').outerHTML='<p class="sub">More love is on its way…</p>';return}
+  const v=$('#pl');
+  v.onplaying=()=>{if(v.dataset.n===String(cur))return;v.dataset.n=cur;showNote()};
+  v.onended=()=>cur<wishes.length-1?play(cur+1):($('#fin').hidden=false,confetti());
+  play(0);
+}
+function showNote(){
+  const w=wishes[cur],n=$('#nt');if(!n)return;
+  n.className='note';n.style.background=COL[cur%COL.length];n.style.setProperty('--rot',(cur%2?3:-3)+'deg');
+  n.textContent=w.msg||'Happy birthday! 💛';const s=document.createElement('small');s.textContent='— '+w.name;n.append(s);
+  setTimeout(()=>{n.classList.add(cur%2?'r':'l','pop');
+    for(let i=0;i<6;i++){const f=document.createElement('span');f.className='fl';f.textContent=['💛','✨','🎶','🌸'][i%4];f.style.left=(10+Math.random()*80)+'%';f.style.animationDelay=(i*.25)+'s';$('.stagebox').append(f);setTimeout(()=>f.remove(),4000)}},700);
+}
+function play(i){
+  cur=i;const w=wishes[i],v=$('#pl');v.dataset.n='';v.src=w.src;v.play().catch(()=>{});
+  const n=$('#nt');n.className='note';
+  $('#pl2').replaceChildren(...wishes.map((x,j)=>{const b=document.createElement('button');const ic=document.createElement('i');ic.style.setProperty('--c',COL[j%COL.length]);ic.textContent=(x.name||'?')[0].toUpperCase();
+    b.append(ic,x.name);b.className=j===i?'on':'';b.onclick=()=>play(j);return b}));
+}
+
+function route(){clearInterval(tick);clearInterval(words);const h=location.hash;(h==='#birthday'||h==='#preview'?birthPage:wishPage)()}
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
